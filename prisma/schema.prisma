@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Question {
+  // 発展課題G：新規投稿は未解決
+  isResolved   Boolean  @default(false)
+  // 旧投稿には所有者を特定できるIDがないため null を許可
+  userId       Int?
+  user         User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  id           Int      @id @default(autoincrement())
+  title        String
+  content      String
+  author       String
+  category     String
+  createdAt    DateTime @default(now())
+  answers      Answer[] @relation("QuestionAnswers")
+  // 発展課題C：未選択は null。選んだ回答が削除された場合も null に戻す
+  bestAnswerId Int?     @unique
+  bestAnswer   Answer?  @relation("BestAnswer", fields: [bestAnswerId], references: [id], onDelete: SetNull)
+}
+
+model Answer {
+  notification Notification?
+  likes        AnswerLike[]
+  // 旧投稿には所有者を特定できるIDがないため null を許可
+  userId       Int?
+  user         User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  id           Int           @id @default(autoincrement())
+  author       String
+  content      String
+  createdAt    DateTime      @default(now())
+  questionId   Int
+  question     Question      @relation("QuestionAnswers", fields: [questionId], references: [id], onDelete: Cascade)
+
+  selectedBy Question? @relation("BestAnswer")
+
+  @@index([questionId])
+}
+
+// 発展課題A
+model User {
+  notifications Notification[]
+  likes         AnswerLike[]
+  id            Int            @id @default(autoincrement())
+  username      String         @unique
+  passwordHash  String
+  sessions      Session[]
+  questions     Question[]
+  answers       Answer[]
+}
+
+model Session {
+  tokenHash String   @id
+  expiresAt DateTime
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+  @@index([userId])
+}
+
+// 発展課題D：回答とユーザーの組み合わせを1件だけ保存
+model AnswerLike {
+  answerId Int
+  userId   Int
+  answer   Answer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([answerId, userId])
+  @@index([userId])
+}
+
+// 発展課題F：回答1件につき質問者宛ての通知は1件
+model Notification {
+  answerId Int     @id
+  userId   Int
+  isRead   Boolean @default(false)
+  answer   Answer  @relation(fields: [answerId], references: [id], onDelete: Cascade)
+  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+}

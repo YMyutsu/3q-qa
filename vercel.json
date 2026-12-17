@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "buildCommand": "npm run vercel-build",
+  "functions": { "api/index.js": { "includeFiles": "views/**" } },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+}

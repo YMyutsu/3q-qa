@@ -1,0 +1,118 @@
+/* 共通 */
+:root { --ink:#191919; --muted:#616161; --line:#dedede; --paper:#fff; --soft:#f4f4f4; accent-color:var(--ink) }
+* { box-sizing:border-box }
+body { margin:0; background:#fafafa; color:var(--ink); font:16px/1.7 system-ui,"Hiragino Sans","Yu Gothic",sans-serif; overflow-wrap:anywhere }
+a { color:inherit; text-underline-offset:4px }
+a:hover { color:#555 }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:2px solid #111; outline-offset:3px }
+main { width:min(900px,92%); margin:44px auto 90px }
+main:not(:has(.filters)) { max-width:760px }
+h1,h2 { line-height:1.45; letter-spacing:-.025em }
+h1 { font-size:clamp(25px,4vw,32px); margin:0 0 24px }
+h2 { font-size:20px; margin:12px 0 }
+small,main>a { font-size:14px; color:var(--muted) }
+svg:not(.brand svg) { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none }
+button,.button,input,select,textarea { font:inherit; color:inherit; border:1px solid #c9c9c9; border-radius:9px; background:white; padding:10px 14px; min-width:0; max-width:100% }
+button,.button { display:inline-flex; align-items:center; justify-content:center; background:var(--ink); border-color:var(--ink); color:white; font-size:14px; font-weight:600; cursor:pointer; text-decoration:none; min-height:42px; padding:8px 17px }
+button:hover,.button:hover { color:white; background:#393939 }
+button:active { transform:translateY(1px) }
+select { cursor:pointer }
+input::placeholder,textarea::placeholder { color:#727272 }
+header { background:white; border-bottom:1px solid var(--line) }
+nav,.account,.brand,.bell,.toolbar,.result-controls,.result-controls label,.tools,.notice-actions,.replies { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+nav { width:min(1080px,92%); margin:auto; min-height:76px; padding:15px 0; justify-content:space-between }
+nav a { text-decoration:none }
+nav a:not(.button):hover { text-decoration:underline }
+.brand { font-size:21px; font-weight:750; gap:10px; letter-spacing:-.04em }
+.account { font-size:14px; gap:20px }
+.account strong { max-width:16ch; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.account button,.delete { background:none; color:var(--muted); padding:6px 0; border:none; font-weight:400 }
+.account button:hover,.delete:hover { background:none; color:black; text-decoration:underline }
+.bell { gap:5px }
+.badge { background:#161616; color:white; border-radius:16px; font-size:12px; min-width:21px; text-align:center; padding:1px 6px; font-weight:bold }
+
+/* 質問を探す */
+.row { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:10px }
+.row button { min-width:92px }
+.search-box { position:relative }
+.search-box svg { position:absolute; top:50%; transform:translateY(-50%); left:16px; color:#626262 }
+.search-box input { padding-left:46px; width:100%; height:100% }
+.toolbar { margin:22px 0 0; justify-content:space-between; border-bottom:1px solid #bbb }
+.status-tabs { display:flex; gap:24px }
+.status-tabs button { background:none; color:var(--muted); border:0; border-radius:0; padding:14px 4px; font-size:15px; border-bottom:3px solid transparent; margin-bottom:-1px }
+.status-tabs button:hover,.status-tabs button[aria-pressed=true] { color:#111; border-color:currentColor }
+.result-controls { justify-content:space-between; font-size:14px; gap:16px }
+.result-controls h1 { margin:18px 0 }
+.result-controls a { margin-left:10px; font-size:13px }
+.result-controls label { color:var(--muted); gap:8px; font-weight:400; margin:0 }
+.result-controls select { width:auto; font-size:14px; padding:6px 9px; color:#191919; margin:0 }
+.questions article { position:relative; border-bottom:1px solid var(--line); padding:24px 120px 24px 4px }
+.questions article:has(a:hover) { background:#f3f3f3 }
+.questions h2 { margin:9px 0 5px; font-size:19px }
+.questions h2 a { text-decoration:none }
+.questions h2 a::after { content:""; position:absolute; inset:0 }
+.questions .empty { padding:56px 12px; text-align:center; color:var(--muted) }
+.replies { position:absolute; top:50%; right:8px; transform:translateY(-50%); color:#444; font-size:14px; gap:8px; font-variant-numeric:tabular-nums }
+.resolved,.unresolved,.read span,.unread span,.best-label { display:inline-block; padding:2px 9px; border:1px solid #bbb; border-radius:6px; font-size:12px; font-weight:600; background:white }
+.resolved,.unread span,.best-label { color:white; background:var(--ink); border-color:var(--ink) }
+.category { color:var(--muted); font-size:13px; margin-left:8px }
+
+/* 詳細・通知 */
+main>article,main>form:not(.filters) { background:white; border:1px solid var(--line); border-radius:14px; padding:clamp(18px,4vw,32px); margin:18px 0 }
+article p { white-space:pre-wrap; line-height:1.9; margin:20px 0 }
+.question h1 { margin:14px 0 6px; font-size:26px }
+#answers { margin-top:36px }
+[id] { scroll-margin-top:16px }
+article:target { outline:2px solid #222; outline-offset:3px }
+article.best-answer { border:2px solid var(--ink) }
+.best-label { margin:0 10px 6px 0; font-size:13px }
+.tools { border-top:1px solid #eee; padding-top:14px; gap:8px; font-size:14px }
+.tools .actions:last-child { margin-left:auto }
+.tools button:not(.delete),.mark { color:#222; background:white; border:1px solid #ccc; padding:7px 12px; min-height:38px; font-size:14px; font-weight:500 }
+.tools button:not(.delete):hover,.mark:hover { background:var(--soft) }
+.like-form button[aria-pressed=true] { background:#eee; border-color:#333; font-weight:bold }
+.status-form button::before { content:""; width:32px; height:18px; border-radius:12px; margin-right:8px; background:radial-gradient(circle at 9px center,#fff 5px,transparent 6px) #777 }
+.status-form button[aria-checked=true]::before { background:radial-gradient(circle at 23px center,#fff 5px,transparent 6px) #111 }
+.unread { border-left:4px solid #111 }
+.read h2 { font-weight:500 }
+.read span { color:#666 }
+.notice-actions { gap:8px }
+
+/* 入力・ログイン */
+label { display:block; font-size:14px; font-weight:600; margin-bottom:21px }
+label input,label textarea,label select { display:block; margin-top:7px; width:100%; font-size:16px; font-weight:400 }
+textarea { resize:vertical }
+input[readonly] { color:var(--muted); background:var(--soft); border-color:#eee }
+main>form h2 { margin:0 0 6px }
+main>form small+label { margin-top:14px }
+main>form.auth { max-width:440px; margin:8vh auto 20px }
+.auth button { width:100% }
+.auth p { font-size:14px; color:#505050 }
+.auth p:last-child { margin:22px 0 0; text-align:center }
+[role=alert] { padding:12px; border-left:4px solid #222; background:var(--soft) }
+@media(max-width:760px) {
+  main { margin-top:26px }
+  .account { gap:12px }
+  .toolbar { gap:14px; margin-top:14px; padding-bottom:14px }
+  .status-tabs { width:100%; border-bottom:1px solid var(--line); gap:0 }
+  .status-tabs button { flex:1 }
+  .result-controls { width:100%; gap:8px }
+  .row { grid-template-columns:1fr auto }
+  .search-box { grid-column:1/-1 }
+  .questions article { padding:20px 0 }
+  .questions h2 { font-size:17px }
+  .replies { top:20px; right:0; transform:none; font-size:13px }
+  .questions small { font-size:13px }
+}
+@media(max-width:620px) {
+  nav { position:relative; gap:10px }
+  .brand { height:42px; font-size:18px }
+  .brand svg { width:26px }
+  .account { width:100%; gap:8px 16px }
+  .account .button { position:absolute; top:15px; right:0; padding:7px 11px }
+  .account strong { max-width:12ch }
+  .account form { margin-left:auto }
+  .account button { min-height:32px }
+  .result-controls label { font-size:13px; margin-left:auto }
+  .tools .actions:last-child { margin-left:0 }
+}

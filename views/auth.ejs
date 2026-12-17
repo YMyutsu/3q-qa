@@ -1,0 +1,16 @@
+<% const title = register ? '新規登録' : 'ログイン'; %>
+<%- include('head', { title }) %>
+<form class="auth" method="post" action="<%= register ? '/register' : '/login' %>">
+  <h1><%= title %></h1>
+  <% if (register) { %><p>ユーザー名は質問や回答に表示されます。</p><% } %>
+  <% if (error) { %><p role="alert"><%= error %></p><% } %>
+  <label>ユーザー名
+    <input name="username" autocomplete="username" maxlength="40" required value="<%= username %>">
+  </label>
+  <label>パスワード（8〜128文字）
+    <input type="password" name="password" minlength="8" maxlength="128" required autocomplete="<%= register ? 'new-password' : 'current-password' %>">
+  </label>
+  <button><%= register ? '登録してログイン' : 'ログイン' %></button>
+  <p><a href="<%= register ? '/login' : '/register' %>"><%= register ? '登録済みの方はログイン' : '初めての方は新規登録' %></a></p>
+</form>
+</main></body></html>

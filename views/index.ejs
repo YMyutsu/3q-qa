@@ -1,0 +1,51 @@
+<%- include('head', {title:'質問一覧'}) %>
+<h1>質問一覧</h1>
+<% const active = locals.status || 'all', order = locals.sort || 'newest'; %>
+<form class="filters" action="/search" method="get">
+<div class="row">
+<div class="search-box"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" aria-label="キーワード" name="keyword" maxlength="100" value="<%= keyword %>" placeholder="タイトル・本文から探す"></div>
+<select name="category" aria-label="カテゴリ">
+<option value="">すべてのカテゴリ</option>
+<% for (const c of categories) { %>
+<option <%= category === c ? 'selected' : '' %>><%= c %></option>
+<% } %>
+</select>
+<button id="search-submit" name="status" value="<%= active %>">検索</button>
+</div>
+<div class="toolbar">
+<div class="status-tabs" role="group" aria-label="解決状態">
+  <% for (const [value, label] of [['all','すべて'], ['unsolved','未解決'], ['solved','解決済み']]) { %>
+    <button name="status" value="<%= value %>" aria-pressed="<%= active === value %>"><%= label %></button>
+  <% } %>
+</div>
+<div class="result-controls">
+  <div><strong><%= questions.length %> 件</strong>
+    <% if (category || keyword || active !== 'all' || order !== 'newest') { %>
+      <a href="/">条件をクリア</a>
+    <% } %>
+  </div>
+  <label>並び替え
+    <select name="sort" onchange="this.form.requestSubmit(document.getElementById('search-submit'))">
+      <option value="newest" <%= order === 'newest' ? 'selected' : '' %>>新着順</option>
+      <option value="answers" <%= order === 'answers' ? 'selected' : '' %>>回答数が多い順</option>
+    </select>
+  </label>
+</div>
+</div>
+</form>
+<section class="questions" aria-label="質問一覧">
+<% if (!questions.length) { %>
+<article class="empty"><%= category || keyword || active !== 'all' ? '条件に合う質問はありません。' : 'まだ質問がありません。最初の質問を投稿してみましょう。' %></article>
+<% } %>
+<% for (const q of questions) { %>
+<article>
+<span class="<%= q.isResolved ? 'resolved' : 'unresolved' %>"><%= q.isResolved ? '✓ 解決済み' : '未解決' %></span>
+<span class="category"><%= q.category %></span>
+<div class="replies"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14q2 0 2 2v10q0 2-2 2H10l-5 4v-4q-2 0-2-2V6q0-2 2-2Z"/></svg>回答 <%= q._count.answers %> 件</div>
+<h2><a href="/questions/<%= q.id %>"><%= q.title %></a></h2>
+<small><%= q.author %> ・ <%= date(q.createdAt) %></small>
+</article>
+<% } %>
+</section>
+</main></body></html>

@@ -1,0 +1,25 @@
+<%- include('head', {title:'通知'}) %>
+<a href="/">← 質問一覧</a>
+<div class="result-controls">
+  <h1>通知</h1>
+  <% if (unreadCount) { %>
+    <form class="notice-actions" action="/notifications/read-all" method="post">
+      <button>すべて既読にする</button>
+    </form>
+  <% } %>
+</div>
+<% if (!notifications.length) { %>
+  <article>まだ通知はありません。あなたの質問にほかの人が回答すると、ここに表示されます。</article>
+<% } %>
+<% for (const n of notifications) { %>
+  <article class="<%= n.isRead ? 'read' : 'unread' %>">
+    <small><span><%= n.isRead ? '既読' : '未読' %></span>　<%= date(n.answer.createdAt) %></small>
+    <h2><%= n.answer.question.title %></h2>
+    <p><%= n.answer.author %> さんが回答しました。</p>
+    <form class="notice-actions" method="post" action="/notifications/<%= n.answerId %>">
+      <button name="action" value="open">回答を見る</button>
+      <button class="mark" name="action" value="<%= n.isRead ? 'unread' : 'read' %>"><%= n.isRead ? '未読に戻す' : '既読にする' %></button>
+    </form>
+  </article>
+<% } %>
+</main></body></html>

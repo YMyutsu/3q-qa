@@ -1,0 +1,67 @@
+<%- include('head', {title:q.title}) %>
+<a href="/">← 質問一覧</a>
+<article class="question">
+<span class="<%= q.isResolved ? 'resolved' : 'unresolved' %>"><%= q.isResolved ? '✓ 解決済み' : '未解決' %></span>
+<span class="category"><%= q.category %></span>
+<h1><%= q.title %></h1>
+<small><%= q.author %> ・ <%= date(q.createdAt) %></small>
+<p><%= q.content %></p>
+<% if (currentUser && currentUser.id === q.userId) { %>
+<div class="tools">
+<form class="status-form" method="post" action="/questions/<%= q.id %>/status">
+  <button type="submit" role="switch" aria-label="解決済み" aria-checked="<%= !!q.isResolved %>"
+          name="isResolved" value="<%= !q.isResolved %>">
+    <%= q.isResolved ? '未解決に戻す' : '解決済みにする' %>
+  </button>
+</form>
+<form class="actions" method="post" action="/questions/<%= q.id %>/delete" onsubmit="return confirm('質問とすべての回答を削除しますか？')">
+<a href="/questions/<%= q.id %>/edit">編集</a>　<button class="delete">質問を削除</button>
+</form>
+</div>
+<% } %>
+</article>
+<h2 id="answers">回答一覧 ・ <%= q.answers.length %> 件</h2>
+<% for (const a of q.answers) { %>
+<% const isBest = a.id === q.bestAnswerId; %>
+<article id="answer-<%= a.id %>" class="<%= isBest ? 'best-answer' : '' %>">
+<% if (isBest) { %>
+  <strong class="best-label">★ ベストアンサー</strong>
+<% } %>
+<small><%= a.author %> ・ <%= date(a.createdAt) %></small>
+<p><%= a.content %></p>
+<div class="tools">
+<% if (!a._count) { %>
+  <small>いいね機能を利用するにはサーバーを再起動してください。</small>
+<% } else if (currentUser) { %>
+  <% const liked = a.likes.length > 0; %>
+  <form class="like-form" method="post" action="/questions/<%= q.id %>/answers/<%= a.id %>/like">
+    <input type="hidden" name="action" value="<%= liked ? 'unlike' : 'like' %>">
+    <button aria-pressed="<%= liked %>"><%= liked ? '♥ いいねを取り消す' : '♡ いいね' %> ・ <%= a._count.likes %>件</button>
+  </form>
+<% } else { %>
+  <small>♡ いいね ・ <%= a._count.likes %>件</small>
+<% } %>
+<% if (currentUser && currentUser.id === q.userId && !isBest) { %>
+<form class="actions" method="post" action="/questions/<%= q.id %>/answers/<%= a.id %>/best">
+  <button class="choose-best"><%= q.bestAnswerId ? 'ベストアンサーをこの回答に変更' : 'ベストアンサーに選ぶ' %></button>
+</form>
+<% } %>
+<% if (currentUser && currentUser.id === a.userId) { %>
+<form class="actions" method="post" action="/questions/<%= q.id %>/answers/<%= a.id %>/delete" onsubmit="return confirm('この回答を削除しますか？')">
+<button class="delete">回答を削除</button>
+</form>
+<% } %>
+</div>
+</article>
+<% } %>
+<% if (currentUser) { %>
+<form method="post" action="/questions/<%= q.id %>/answers">
+<h2>回答を書く</h2>
+<small><%= currentUser.username %> として投稿</small>
+<label><textarea aria-label="回答内容" placeholder="回答を入力してください" name="content" maxlength="3000" rows="5" required></textarea></label>
+<button>回答を投稿</button>
+</form>
+<% } else { %>
+<p>回答するには<a href="/login">ログイン</a>してください。</p>
+<% } %>
+</main></body></html>

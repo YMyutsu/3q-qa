@@ -1,0 +1,15 @@
+<% const title = q.id ? '質問を編集' : '質問を投稿'; %>
+<%- include('head', {title}) %>
+<h1><%= title %></h1>
+<form method="post" action="<%= q.id ? '/questions/' + q.id + '/edit' : '/questions' %>">
+<% if (!q.id) { %><label>投稿者名<input value="<%= currentUser.username %>" readonly></label><% } %>
+<label>カテゴリ<select name="category" required>
+<option value="">選択してください</option>
+<% for (const c of categories) { %><option <%= q.category === c ? 'selected' : '' %>><%= c %></option><% } %>
+</select></label>
+<label>タイトル<input name="title" maxlength="100" value="<%= q.title %>" required></label>
+<label>質問内容<textarea name="content" rows="8" maxlength="3000" required><%= q.content %></textarea></label>
+<button><%= q.id ? '変更を保存' : '投稿する' %></button>　
+<a href="<%= q.id ? '/questions/' + q.id : '/' %>">キャンセル</a>
+</form>
+</main></body></html>
