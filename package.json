@@ -6,7 +6,7 @@
     "start": "node ./bin/www",
     "build": "prisma generate",
     "deploy": "prisma migrate deploy",
-    "vercel-build": "prisma generate && prisma migrate deploy"
+    "vercel-build": "prisma generate && DATABASE_URL=\"${DATABASE_URL_UNPOOLED:-$DATABASE_URL}\" prisma migrate deploy"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
